@@ -21,4 +21,9 @@ export const MenusData: IMenu[] = [
       link: "/#technologies",
       name: "Tecnologías"
    },
+   {
+      id: 5,
+      link: "/#contact",
+      name: "Contacto"
+   },
 ]

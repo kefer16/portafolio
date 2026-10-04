@@ -1,94 +1,128 @@
 "use client";
 
 import TypographyH1 from "@/components/typography-h1";
-import TypographyP from "@/components/typography-p";
 import TypographyLead from "@/components/typografy-lead";
+import GithubIcon from "@/components/icons/github-icon";
 import { ArrowDownToLine, Mail } from "lucide-react";
 import Link from "next/link";
-import TypographySpan from "@/components/typography-span";
 import { PresentationData } from "@/data/presentacion.data";
+import { ExperiencesData } from "@/data/experiencies.data";
+import { ProjectData } from "@/data/projects.data";
+import { TecnologyData } from "@/data/technologies.data";
 import { Button } from "@heroui/button";
 import { Image } from "@heroui/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-const fadeUp = {
-   initial: { opacity: 0, y: 20 },
-   animate: { opacity: 1, y: 0 },
-};
+// Derived from the data files so these never drift out of sync with the
+// sections below them.
+const STATS = [
+   { value: ExperiencesData.length, label: "Empresas" },
+   { value: ProjectData.length, label: "Proyectos" },
+   { value: Object.values(TecnologyData).reduce((total, group) => total + group.length, 0), label: "Tecnologías" },
+];
 
 function Banner() {
-   const { welcome, prefix, short_name, last_name, degree, presentation, email, src_image } = PresentationData;
+   const { welcome, short_name, last_name, degree, presentation, email, src_image } = PresentationData;
    const isChristmasSeason = new Date().getMonth() === 11;
+   const reduceMotion = useReducedMotion();
+
+   const reveal = (delay: number) => ({
+      initial: reduceMotion ? false : { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : delay },
+   } as const);
+
    return (
-      <div className="flex w-full justify-center h-full">
-         <div className="flex w-full max-w-[1440px] ">
-            <div className="w-full px-5 flex flex-col gap-10 relative place-items-center md:flex-row md:justify-around">
-               <div className="w-full flex flex-col gap-4 md:w-2/4 md:gap-4">
-                  <div className="flex flex-col gap-1">
-                     <motion.div initial="initial" animate="animate" variants={fadeUp} transition={{ duration: 0.5 }}>
-                        <TypographySpan className="text-2xl font-semibold animate-bounce">{welcome}</TypographySpan>
-                     </motion.div>
-                     <motion.div
-                        className="flex gap-2 items-end"
-                        initial="initial"
-                        animate="animate"
-                        variants={fadeUp}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                     >
-                        {/* <TypographySpan className="text-4xl lg:text-5xl">{prefix}</TypographySpan> */}
-                        <TypographyH1>{short_name}</TypographyH1>
-                        {isChristmasSeason && (
-                           <Image
-                              isBlurred
-                              className="hidden christmas-theme:block h-[40px] md:h-[50px]"
-                              alt={`chistmas tree icon`}
-                              src="/svg/christmas-tree.svg"
-                              loading="lazy"
-                           />
-                        )}
-                     </motion.div>
-                     <motion.div initial="initial" animate="animate" variants={fadeUp} transition={{ duration: 0.5, delay: 0.2 }}>
-                        <TypographyLead>{degree}</TypographyLead>
-                     </motion.div>
-                  </div>
-                  <motion.div initial="initial" animate="animate" variants={fadeUp} transition={{ duration: 0.5, delay: 0.3 }}>
-                     <TypographyP>{presentation}</TypographyP>
+      <div className="flex w-full justify-center px-5 sm:px-8">
+         <div className="grid w-full max-w-6xl items-center gap-12 py-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+            <div className="flex flex-col gap-6">
+               <div className="flex flex-col gap-3">
+                  <motion.p {...reveal(0)} className="text-lg font-medium text-muted-foreground">
+                     {welcome}
+                  </motion.p>
+                  <motion.div {...reveal(0.1)} className="flex items-end gap-3">
+                     <TypographyH1>{short_name}</TypographyH1>
+                     {isChristmasSeason && (
+                        <Image
+                           isBlurred
+                           className="hidden christmas-theme:block h-[40px] md:h-[50px]"
+                           alt="chistmas tree icon"
+                           src="/svg/christmas-tree.svg"
+                           loading="lazy"
+                        />
+                     )}
                   </motion.div>
-                  <motion.div
-                     className="grid grid-cols-2 gap-4 md:flex md:flex-row"
-                     initial="initial"
-                     animate="animate"
-                     variants={fadeUp}
-                     transition={{ duration: 0.5, delay: 0.4 }}
-                  >
-                     <Link href="/cv/cv-2026-web.pdf" target="_blank">
-                        <Button color="primary" size="md" variant="shadow">
-                           Descargar CV
-                           <ArrowDownToLine className="ml-3" color="#fff" size={16} />
-                        </Button>
-                     </Link>
-                     <Button as={Link} color="secondary" href={`mailto:${email}`} size="md" >
-                        Contacto
-                        <Mail className="ml-3" size={16} />
-                     </Button>
+                  <motion.div {...reveal(0.2)}>
+                     <TypographyLead>{degree}</TypographyLead>
                   </motion.div>
                </div>
-               <motion.div
-                  className="relative flex justify-center items-center w-[250px] md:h-[250px]"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.15 }}
-               >
-                  <Image
-                     // isBlurred
-                     width={500}
-                     src={src_image}
-                     alt={`foto de ${last_name}`}
-                     loading="lazy"
-                     radius="full"
-                  />
+
+               <motion.p {...reveal(0.3)} className="max-w-xl text-base leading-relaxed sm:text-lg">
+                  {presentation}
+               </motion.p>
+
+               <motion.div {...reveal(0.4)} className="flex flex-wrap items-center gap-3">
+                  <Button
+                     as={Link}
+                     href="/cv/cv-2026-web.pdf"
+                     target="_blank"
+                     color="primary"
+                     size="lg"
+                     endContent={<ArrowDownToLine size={18} color="#fff" />}
+                  >
+                     Descargar CV
+                  </Button>
+                  <Button
+                     as={Link}
+                     href="/#contact"
+                     variant="bordered"
+                     size="lg"
+                     startContent={<Mail size={18} />}
+                  >
+                     Contacto
+                  </Button>
+                  <Button
+                     as={Link}
+                     href="https://github.com/kefer16"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     isIconOnly
+                     variant="light"
+                     size="lg"
+                     aria-label="GitHub de Kevin Morales (se abre en una pestaña nueva)"
+                  >
+                     <GithubIcon size={22} />
+                  </Button>
                </motion.div>
+
+               <motion.dl
+                  {...reveal(0.5)}
+                  className="mt-4 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-6"
+               >
+                  {STATS.map((stat) => (
+                     <div key={stat.label} className="flex flex-col-reverse">
+                        <dt className="text-sm text-muted-foreground">{stat.label}</dt>
+                        <dd className="text-3xl font-bold tracking-tight">{stat.value}</dd>
+                     </div>
+                  ))}
+               </motion.dl>
             </div>
+
+            <motion.div
+               {...reveal(0.2)}
+               className="relative mx-auto w-56 sm:w-72 lg:w-80 lg:justify-self-end"
+            >
+               <div aria-hidden="true" className="absolute -inset-3 rounded-full bg-primary/40 blur-2xl" />
+               <Image
+                  src={src_image}
+                  alt={`foto de ${last_name}`}
+                  radius="full"
+                  classNames={{
+                     wrapper: "relative w-full !max-w-full ring-1 ring-border",
+                     img: "aspect-square w-full object-cover",
+                  }}
+               />
+            </motion.div>
          </div>
       </div>
    );

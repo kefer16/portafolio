@@ -1,8 +1,13 @@
 import { ReactNode } from "react";
 
-function TypographyH2({ children }: Readonly<{ children: ReactNode }>) {
+interface TypographyH2Props {
+   id?: string;
+   children: ReactNode;
+}
+
+function TypographyH2({ id, children }: Readonly<TypographyH2Props>) {
    return (
-      <h2 className="text-3xl font-bold">
+      <h2 id={id} className="text-3xl font-bold tracking-tight sm:text-4xl">
          {children}
       </h2>
    );

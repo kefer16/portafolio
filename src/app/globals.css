@@ -54,8 +54,10 @@
       --border: 270 30% 16%;
       --input: 270 30% 16%;
 
+      /* White label on the bright pumpkin orange is a deliberate choice: it
+         matches the white icon on the theme button, at ~2.7:1 contrast. */
       --primary: 25 90% 55%;
-      --primary-foreground: 270 45% 5%;
+      --primary-foreground: 0 0% 100%;
 
       --secondary: 280 45% 20%;
       --secondary-foreground: 270 15% 94%;
@@ -185,9 +187,12 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 1px 12px rgba(0, 0, 0, 0.35);
    }
 
-   /* ...except on the patrias theme's cream secondary button, where dark
-      text with a dark shadow just smudges. */
-   html.patrias .bg-secondary {
+   /* ...except on solid button surfaces (HeroUI primary/secondary): their
+      text sits on its own opaque background, not on the canvas, and dark
+      label text (halloween's orange, patrias's cream) with a dark shadow
+      just smudges. */
+   main .bg-primary,
+   main .bg-secondary {
       text-shadow: none;
    }
 }

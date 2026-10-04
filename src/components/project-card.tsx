@@ -1,84 +1,75 @@
-import { AspectRatio } from "@radix-ui/react-aspect-ratio"
-import TypographyLead from "./typografy-lead"
-import { CircleOff, Dot, ExternalLink, Eye } from "lucide-react"
-import GithubIcon from "@/components/icons/github-icon"
-// import { Button } from "@/components/ui/button"
-import Link from "next/link"
-import { IProject } from "@/types/project.interface"
-import { Badge } from "@/components/ui/badge";
-import { Image } from "@heroui/image"
-import { Card, CardBody, CardFooter, CardHeader } from "@heroui/card"
-import { Chip } from "@heroui/chip"
-import TypographyH3 from "./typography-h3"
-import { Button } from "@heroui/button"
+import { ExternalLink } from "lucide-react";
+import GithubIcon from "@/components/icons/github-icon";
+import LinkButton from "@/components/link-button";
+import { IProject } from "@/types/project.interface";
 
+// Card anatomy, top to bottom: preview, title, one-line summary, stack
+// tags, actions. A project with no public demo shows a plain note instead
+// of a disabled button (a dead control reads as broken, not as "n/a"), and
+// a missing repo link is simply left out.
 function ProjectCard({ project }: IProjectCard) {
    const { title, alt, src, description, technologies, url } = project;
+   const hasDemo = Boolean(url.live_demo);
+   const hasRepo = Boolean(url.github);
+
    return (
-      <Card className="bg-slate-50/5 p-3 flex flex-col w-full group transition duration-300 ease-in-out hover:-translate-y-1 hover:shadow-lg">
-         <CardHeader>
-            <TypographyH3>{title}</TypographyH3>
-         </CardHeader>
-         <CardBody className="flex flex-col gap-4">
-            <AspectRatio ratio={4 / 3}>
-               <Image
-                  // isBlurred
-                  className="w-full transition ease-in-out duration-150 group-hover:grayscale-0 lg:grayscale"
-                  alt={alt}
-                  // width={600}
-                  src={src}
-                  loading="lazy"
-               />
-            </AspectRatio>
-            <TypographyLead>{description}</TypographyLead>
-            <div className="flex gap-2 flex-wrap">
-               {
-                  technologies && technologies.length > 0 && technologies.map((technology, index) => (
-                     <Chip key={index}>
-                        {technology}
-                     </Chip>
-                  ))
-               }
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl">
+         <div className="overflow-hidden border-b border-border">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+               src={src}
+               alt={alt}
+               width={960}
+               height={720}
+               loading="lazy"
+               decoding="async"
+               className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+         </div>
+         <div className="flex flex-1 flex-col gap-4 p-6">
+            <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{description}</p>
+            <ul aria-label={`Tecnologías de ${title}`} className="flex flex-wrap gap-2">
+               {technologies.map((technology) => (
+                  <li
+                     key={technology}
+                     className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                  >
+                     {technology}
+                  </li>
+               ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+               {hasDemo ? (
+                  <LinkButton
+                     href={url.live_demo}
+                     external
+                     color="primary"
+                     size="sm"
+                     endContent={<ExternalLink size={14} />}
+                     aria-label={`Ver demo de ${title} (se abre en una pestaña nueva)`}
+                  >
+                     Ver demo
+                  </LinkButton>
+               ) : (
+                  <span className="text-sm text-muted-foreground">Demo no disponible</span>
+               )}
+               {hasRepo && (
+                  <LinkButton
+                     href={url.github}
+                     external
+                     variant="bordered"
+                     size="sm"
+                     startContent={<GithubIcon size={14} />}
+                     aria-label={`Código de ${title} en GitHub (se abre en una pestaña nueva)`}
+                  >
+                     Código
+                  </LinkButton>
+               )}
             </div>
-         </CardBody>
-         <CardFooter className="flex mt-auto">
-            <div className="w-full flex flex-row justify-between pt-3">
-               {
-                  !url.live_demo &&
-                  <Button color="primary" isDisabled>
-                     Offline
-                     <CircleOff className="ml-3" size={16} />
-                  </Button>
-               }
-               {
-                  url.live_demo &&
-                  <Link href={url.live_demo} target="_blank" >
-                     <Button color="primary">
-                        Online Demo
-                        <ExternalLink className="ml-3" size={16} />
-                     </Button>
-                  </Link>
-               }
-               {
-                  !url.github &&
-                  <Button color="secondary" isDisabled>
-                     GitHub
-                     <GithubIcon className="ml-3" size={16} />
-                  </Button>
-               }
-               {
-                  url.github &&
-                  <Link href={url.github} target="_blank" >
-                     <Button color="secondary">
-                        GitHub
-                        <GithubIcon className="ml-3" size={16} />
-                     </Button>
-                  </Link>
-               }
-            </div>
-         </CardFooter>
-      </Card>
-   )
+         </div>
+      </article>
+   );
 }
 
 interface IProjectCard {

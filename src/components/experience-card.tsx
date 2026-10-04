@@ -1,38 +1,49 @@
 import { IExperience } from "@/types/experience.interface"
-import { Chip } from "@heroui/chip";
 
+// One timeline entry. The dot sits on the section's left rule (the <ol>
+// border), filled with the theme color for the current job and muted for
+// past ones, so "where am I now" reads at a glance.
 function ExperienceCard({ experience }: IExperienceCard) {
    const { job_position, company, time, descriptions, technologies } = experience;
+   const isCurrent = /actualidad/i.test(time);
+
    return (
-      <div className="relative mx-12 pb-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4] group">
-         <div className="relative pb-12 md:col-span-2">
-            <div className="sticky top-0">
-               <span className="text-primary -left-[44px] -top-3 absolute rounded-full text-5xl transition ease-in-out duration-150 group-hover:text-primary lg:text-gray-500">•</span>
-               <h3 className="text-2xl font-bold text-foreground transition ease-in-out duration-150 group-hover:text-primary">{job_position}</h3>
-               <h4 className="font-semibold text-xl">{company}</h4>
-               <time className="p-0 m-0 text-muted-foreground text-sm">{time}</time>
+      <div className="group relative rounded-2xl border border-border bg-card/60 p-6 backdrop-blur-sm transition duration-300 hover:border-primary/50">
+         <span
+            aria-hidden="true"
+            className={`absolute -left-[39px] top-8 size-3 rounded-full border-2 border-background sm:-left-[47px] ${isCurrent ? "bg-primary" : "bg-muted-foreground/60"}`}
+         />
+         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div className="flex flex-col gap-0.5">
+               <h3 className="text-xl font-semibold tracking-tight">{job_position}</h3>
+               <p className="text-base font-medium text-muted-foreground">{company}</p>
+            </div>
+            <div className="flex items-center gap-2">
+               {isCurrent && (
+                  <span className="rounded-full border border-primary/50 bg-primary/15 px-2.5 py-0.5 text-xs font-medium">
+                     Actual
+                  </span>
+               )}
+               <time className="text-sm text-muted-foreground">{time}</time>
             </div>
          </div>
-         <div className="relative w-full flex flex-col md:col-span-3 gap-4">
-            <div className="flex flex-col gap-1">
-               {
-                  descriptions && descriptions.map((description, index) => (
-                     <li key={index} className="text-foreground">
-                        {description}
-                     </li>
-                  ))
-               }
-            </div>
-            <div className="flex gap-2 flex-wrap">
-               {
-                  technologies && technologies.length > 0 && technologies.map((technology, index) => (
-                     <Chip key={index}>
-                        {technology}
-                     </Chip>
-                  ))
-               }
-            </div>
-         </div>
+         <ul className="mt-4 flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed marker:text-muted-foreground sm:text-base">
+            {descriptions.map((description) => (
+               <li key={description}>{description}</li>
+            ))}
+         </ul>
+         {technologies.length > 0 && (
+            <ul aria-label={`Tecnologías en ${company}`} className="mt-5 flex flex-wrap gap-2">
+               {technologies.map((technology) => (
+                  <li
+                     key={technology}
+                     className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                  >
+                     {technology}
+                  </li>
+               ))}
+            </ul>
+         )}
       </div>
    )
 }

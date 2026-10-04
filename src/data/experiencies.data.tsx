@@ -7,7 +7,7 @@ export const ExperiencesData: IExperience[] = [
       company: "Caja Trujillo",
       time: "noviembre 2022 – Actualidad",
       descriptions: [
-         "Próximamente ...",
+         "Desarrollo, mantenimiento y optimización de aplicaciones web y de escritorio.",
       ],
       technologies: [
          "C#",
