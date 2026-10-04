@@ -81,14 +81,15 @@ const config = {
     require("tailwindcss-animate"),
     heroui(),
     // next-themes adds the theme name as a class on <html> (confirmed:
-    // class="space" / class="christmas" / class="halloween"). "dark" is a
-    // separate, permanent class (see layout.tsx) so Tailwind's own `dark:`
-    // variant - and HeroUI's - stays on for all three themes; these three
+    // class="space" / class="christmas" / class="halloween" / class="patrias").
+    // "dark" is a separate, permanent class (see layout.tsx) so Tailwind's own
+    // `dark:` variant - and HeroUI's - stays on for every theme; these
     // variants are for picking between the themes themselves.
     plugin(function ({ addVariant }: { addVariant: (name: string, selector: string) => void }) {
       addVariant("space-theme", "html.space &");
       addVariant("christmas-theme", "html.christmas &");
       addVariant("halloween", "html.halloween &");
+      addVariant("patrias", "html.patrias &");
     }),
   ],
 } satisfies Config

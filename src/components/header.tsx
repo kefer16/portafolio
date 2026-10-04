@@ -7,16 +7,18 @@ import { Link } from "@heroui/link";
 import { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenu, NavbarMenuItem, NavbarMenuToggle } from "@heroui/navbar";
 import { Button } from "@heroui/button";
 import { Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/react";
-import { CandyCane, Ghost, Moon } from "lucide-react";
+import { CandyCane, Flag, Ghost, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import ChristmasLights from "@/components/christmas-lights";
+import PatriasBunting from "@/components/patrias-bunting";
 import SpookyCobwebs from "@/components/spooky-cobwebs";
 
 const THEME_OPTIONS = {
    space: { label: "Espacio", icon: Moon, bg: undefined },
    christmas: { label: "Navideño", icon: CandyCane, bg: "#B11226" },
    halloween: { label: "Halloween", icon: Ghost, bg: "#ff7518" },
+   patrias: { label: "Fiestas Patrias", icon: Flag, bg: "#D91023" },
 } as const;
 
 type ThemeKey = keyof typeof THEME_OPTIONS;
@@ -134,6 +136,7 @@ function Header() {
          </Navbar >
          <div className="absolute -bottom-8 inset-x-0 z-0">
             <ChristmasLights />
+            <PatriasBunting />
          </div>
          <SpookyCobwebs />
       </div>

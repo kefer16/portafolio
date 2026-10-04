@@ -1,3 +1,5 @@
+import SilhouetteFrame, { SILHOUETTE_EXTRA_X } from "@/components/silhouette-frame";
+
 // Deterministic pseudo-random (not Math.random) so the layout is identical
 // between server and client render - no hydration mismatch.
 function seededRandom(seed: number) {
@@ -44,7 +46,11 @@ interface BareTreeRowProps {
 }
 
 function BareTreeRow({ baseY, count, spacing, seedOffset, minHeight, maxHeight, stroke, opacity }: BareTreeRowProps) {
-   const trees = Array.from({ length: count }, (_, i) => {
+   // Extra trees past both ends (negative / >= count indices) so the row
+   // keeps going on ultrawide screens; the central ones are unchanged.
+   const extra = Math.ceil(SILHOUETTE_EXTRA_X / spacing);
+   const trees = Array.from({ length: count + extra * 2 }, (_, k) => {
+      const i = k - extra;
       const jitterX = (seededRandom(i + seedOffset) - 0.5) * spacing * 0.5;
       const cx = i * spacing + spacing / 2 + jitterX;
       const height = minHeight + seededRandom(i + seedOffset + 50) * (maxHeight - minHeight);
@@ -72,7 +78,9 @@ interface TombstoneRowProps {
 }
 
 function TombstoneRow({ baseY, count, spacing, seedOffset, minHeight, maxHeight, minWidth, maxWidth, fill, opacity }: TombstoneRowProps) {
-   const stones = Array.from({ length: count }, (_, i) => {
+   const extra = Math.ceil(SILHOUETTE_EXTRA_X / spacing);
+   const stones = Array.from({ length: count + extra * 2 }, (_, k) => {
+      const i = k - extra;
       const jitterX = (seededRandom(i + seedOffset) - 0.5) * spacing * 0.5;
       const cx = i * spacing + spacing / 2 + jitterX;
       const height = minHeight + seededRandom(i + seedOffset + 50) * (maxHeight - minHeight);
@@ -93,39 +101,30 @@ function TombstoneRow({ baseY, count, spacing, seedOffset, minHeight, maxHeight,
 // scrolling" feel.
 function SpookySilhouette() {
    return (
-      <div
-         aria-hidden="true"
-         className="hidden halloween:block fixed bottom-0 inset-x-0 z-10 pointer-events-none h-[130px] sm:h-[170px]"
-      >
-         <svg
-            viewBox="0 0 1600 220"
-            preserveAspectRatio="xMidYMax slice"
-            className="w-full h-full"
-         >
-            <BareTreeRow
-               baseY={205}
-               count={9}
-               spacing={190}
-               seedOffset={0}
-               minHeight={80}
-               maxHeight={130}
-               stroke="#3a2d52"
-               opacity={0.5}
-            />
-            <TombstoneRow
-               baseY={216}
-               count={13}
-               spacing={130}
-               seedOffset={40}
-               minHeight={45}
-               maxHeight={80}
-               minWidth={38}
-               maxWidth={58}
-               fill="#241a38"
-               opacity={0.8}
-            />
-         </svg>
-      </div>
+      <SilhouetteFrame className="hidden halloween:block">
+         <BareTreeRow
+            baseY={205}
+            count={9}
+            spacing={190}
+            seedOffset={0}
+            minHeight={80}
+            maxHeight={130}
+            stroke="#3a2d52"
+            opacity={0.5}
+         />
+         <TombstoneRow
+            baseY={216}
+            count={13}
+            spacing={130}
+            seedOffset={40}
+            minHeight={45}
+            maxHeight={80}
+            minWidth={38}
+            maxWidth={58}
+            fill="#241a38"
+            opacity={0.8}
+         />
+      </SilhouetteFrame>
    );
 }
 

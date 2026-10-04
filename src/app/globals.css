@@ -105,6 +105,44 @@
 
       --ring: 155 55% 38%;
    }
+
+   /* Fiestas Patrias (Peru, July 28-29): the flag's red and white on a
+      deep wine-black, with the escudo's gold as the third note. Red is
+      the one saturated color that has to pop against the dark - the same
+      role the windows and the pumpkin glow play elsewhere - so primary is
+      the flag red itself (white text on it is 5.2:1) and secondary flips
+      to cream-with-dark-text, which puts the two hero buttons in the
+      flag's red/white pairing. */
+   .patrias {
+      --background: 350 40% 7%;
+      --foreground: 30 20% 96%;
+
+      --muted: 350 30% 15%;
+      --muted-foreground: 350 12% 70%;
+
+      --popover: 350 38% 10%;
+      --popover-foreground: 30 20% 96%;
+
+      --card: 350 38% 10%;
+      --card-foreground: 30 20% 96%;
+
+      --border: 350 28% 18%;
+      --input: 350 28% 18%;
+
+      --primary: 355 86% 46%;
+      --primary-foreground: 0 0% 100%;
+
+      --secondary: 30 30% 92%;
+      --secondary-foreground: 350 40% 10%;
+
+      --accent: 43 90% 55%;
+      --accent-foreground: 350 40% 8%;
+
+      --destructive: 0 70% 40%;
+      --destructive-foreground: 0 0% 100%;
+
+      --ring: 355 86% 46%;
+   }
 }
 
 
@@ -127,6 +165,13 @@
       background-attachment: fixed;
    }
 
+   /* Patrias's sky: wine-black up top fading into a deep crimson afterglow
+      at the horizon, where the Andes silhouette (and its flag) sit. */
+   html.patrias body {
+      background: linear-gradient(to bottom, hsl(350, 45%, 6%) 0%, hsl(352, 50%, 13%) 55%, hsl(358, 68%, 24%) 100%);
+      background-attachment: fixed;
+   }
+
    html {
       @apply scroll-smooth;
    }
@@ -139,9 +184,34 @@
    main {
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 1px 12px rgba(0, 0, 0, 0.35);
    }
+
+   /* ...except on the patrias theme's cream secondary button, where dark
+      text with a dark shadow just smudges. */
+   html.patrias .bg-secondary {
+      text-shadow: none;
+   }
 }
 
 @keyframes christmas-twinkle {
    0%, 100% { opacity: 1; }
    50% { opacity: 0.4; }
+}
+
+/* Bunting pennants swaying on their wire, pivoting from the top corner. */
+@keyframes patrias-sway {
+   0%, 100% { transform: rotate(-5deg); }
+   50% { transform: rotate(5deg); }
+}
+
+.pennant {
+   transform-box: fill-box;
+   transform-origin: center top;
+   animation: patrias-sway 3.4s ease-in-out infinite;
+}
+
+/* Flag rippling on its pole: a small vertical skew plus a slight
+   horizontal squeeze, hinged at the pole side. */
+@keyframes flag-wave {
+   0%, 100% { transform: skewY(-4deg) scaleX(1); }
+   50% { transform: skewY(4deg) scaleX(0.94); }
 }

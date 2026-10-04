@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 const StarsCanvas = dynamic(() => import("@/components/stars-canvas"), { ssr: false });
 const NieveCanvas = dynamic(() => import("@/components/nieve-canvas"), { ssr: false });
 const HalloweenCanvas = dynamic(() => import("@/components/halloween-canvas"), { ssr: false });
+const PatriasCanvas = dynamic(() => import("@/components/patrias-canvas"), { ssr: false });
 
 /**
  * Mounts only the canvas for the active theme instead of hiding the other one
@@ -27,6 +28,7 @@ function ThemeCanvas() {
 
    if (resolvedTheme === "christmas") return <NieveCanvas />;
    if (resolvedTheme === "halloween") return <HalloweenCanvas />;
+   if (resolvedTheme === "patrias") return <PatriasCanvas />;
    return <StarsCanvas />;
 }
 

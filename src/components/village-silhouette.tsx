@@ -1,3 +1,5 @@
+import SilhouetteFrame, { SILHOUETTE_EXTRA_X } from "@/components/silhouette-frame";
+
 // Deterministic pseudo-random (not Math.random) so the layout is identical
 // between server and client render - no hydration mismatch.
 function seededRandom(seed: number) {
@@ -43,7 +45,11 @@ interface TreeRowProps {
 }
 
 function TreeRow({ baseY, count, spacing, seedOffset, minHeight, maxHeight, minWidth, maxWidth, fill, opacity }: TreeRowProps) {
-   const trees = Array.from({ length: count }, (_, i) => {
+   // Extra trees past both ends (negative / >= count indices) so the
+   // treeline keeps going on ultrawide screens; the central ones are unchanged.
+   const extra = Math.ceil(SILHOUETTE_EXTRA_X / spacing);
+   const trees = Array.from({ length: count + extra * 2 }, (_, k) => {
+      const i = k - extra;
       const jitterX = (seededRandom(i + seedOffset) - 0.5) * spacing * 0.6;
       const cx = i * spacing + jitterX;
       const height = minHeight + seededRandom(i + seedOffset + 50) * (maxHeight - minHeight);
@@ -86,7 +92,9 @@ interface HouseRowProps {
 }
 
 function HouseRow({ baseY, count, spacing, seedOffset, minWidth, maxWidth, minWallHeight, maxWallHeight, fill, opacity, windowSize }: HouseRowProps) {
-   const houses = Array.from({ length: count }, (_, i) => {
+   const extra = Math.ceil(SILHOUETTE_EXTRA_X / spacing);
+   const houses = Array.from({ length: count + extra * 2 }, (_, k) => {
+      const i = k - extra;
       const jitterX = (seededRandom(i + seedOffset) - 0.5) * spacing * 0.4;
       const cx = i * spacing + spacing / 2 + jitterX;
       const width = minWidth + seededRandom(i + seedOffset + 50) * (maxWidth - minWidth);
@@ -133,42 +141,33 @@ function HouseRow({ baseY, count, spacing, seedOffset, minWidth, maxWidth, minWa
 // near-black to read.
 function VillageSilhouette() {
    return (
-      <div
-         aria-hidden="true"
-         className="hidden christmas-theme:block fixed bottom-0 inset-x-0 z-10 pointer-events-none h-[130px] sm:h-[170px]"
-      >
-         <svg
-            viewBox="0 0 1600 220"
-            preserveAspectRatio="xMidYMax slice"
-            className="w-full h-full"
-         >
-            <TreeRow
-               baseY={210}
-               count={13}
-               spacing={130}
-               seedOffset={0}
-               minHeight={55}
-               maxHeight={90}
-               minWidth={50}
-               maxWidth={75}
-               fill="#3a3068"
-               opacity={0.5}
-            />
-            <HouseRow
-               baseY={218}
-               count={8}
-               spacing={210}
-               seedOffset={30}
-               minWidth={70}
-               maxWidth={100}
-               minWallHeight={45}
-               maxWallHeight={70}
-               fill="#1c1530"
-               opacity={0.85}
-               windowSize={7}
-            />
-         </svg>
-      </div>
+      <SilhouetteFrame className="hidden christmas-theme:block">
+         <TreeRow
+            baseY={210}
+            count={13}
+            spacing={130}
+            seedOffset={0}
+            minHeight={55}
+            maxHeight={90}
+            minWidth={50}
+            maxWidth={75}
+            fill="#3a3068"
+            opacity={0.5}
+         />
+         <HouseRow
+            baseY={218}
+            count={8}
+            spacing={210}
+            seedOffset={30}
+            minWidth={70}
+            maxWidth={100}
+            minWallHeight={45}
+            maxWallHeight={70}
+            fill="#1c1530"
+            opacity={0.85}
+            windowSize={7}
+         />
+      </SilhouetteFrame>
    );
 }
 
