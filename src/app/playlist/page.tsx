@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import HeaderSimply from "@/components/header-simply";
+import { buildPageMetadata } from "@/data/metadata.data";
 import IframeAppleMusic from "@/components/iframe-apple-music";
 import { Card } from "@heroui/card"
 import { Image } from "@heroui/image"
+
+export const metadata: Metadata = buildPageMetadata({
+   path: "/playlist",
+   title: "Playlist",
+   description: "Mi playlist en Apple Music.",
+});
 
 function LinksPage() {
 

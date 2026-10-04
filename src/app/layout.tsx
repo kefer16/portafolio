@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ThemeCanvas from "@/components/theme-canvas";
-import { MetaData } from "@/data/metadata.data";
+import { MetaData, ViewportData } from "@/data/metadata.data";
 import { ReactNode } from "react";
 // import { ThemeProvider } from "@/components/theme-provider";
 import HeroUIProviders from "@/provider/hero-ui.provider";
@@ -13,6 +13,7 @@ import MoonscapeSilhouette from "@/components/moonscape-silhouette";
 import AndesSilhouette from "@/components/andes-silhouette";
 
 export const metadata: Metadata = MetaData;
+export const viewport: Viewport = ViewportData;
 
 // Picks the theme a first-time visitor sees before they ever touch the
 // dropdown - next-themes only falls back to this when there's no stored
@@ -36,7 +37,6 @@ function getSeasonalTheme() {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
    return (
       <html id="html-background" className="scroll-smooth dark" lang="es" suppressHydrationWarning>
-         <link rel="icon" href="/favicon.ico" sizes="any" />
          <body>
             <a
                href="#main-content"
