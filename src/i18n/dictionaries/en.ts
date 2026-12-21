@@ -184,6 +184,10 @@ export const en: Dictionary = {
       back: "Back to portfolio",
       loading: "Loading Apple Music playlist...",
       embedTitle: "Kevin Morales's playlist on Apple Music",
+      view: "View playlist",
+      loadPlayer: "Load player",
+      loadHint: "Loads the Apple Music player and can take a few seconds.",
+      coverAlt: "Cover of the Top Kefer playlist: a puppy sitting on a bus, drinking a soda with earphones",
    },
    notFound: { title: "This page could not be found", back: "Back to home" },
 };

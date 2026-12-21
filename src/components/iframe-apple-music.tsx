@@ -1,33 +1,71 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@heroui/react";
+import { Play } from "lucide-react";
 import { PlaylistData } from "@/data/playlist.data";
 import { useI18n } from "@/i18n/provider";
 
-// The iframe's onLoad event can fire before React attaches the listener
-// (a race condition when the browser has the embed cached), so it can't be
-// trusted to ever fire. We also have no cross-origin signal for when Apple's
-// widget finishes fetching the playlist data behind its own placeholder.
-// A fixed delay, calibrated against how long that takes in practice, is the
-// only reliable way to know when to reveal the iframe.
-const LOADING_MS = 3500;
+// Apple's player pages through the whole playlist (100 tracks per request,
+// one after another) before it draws anything, and this one has 1,500+
+// tracks, so it takes ~5s to show the list. The iframe's onLoad fires long
+// before that (it only means the shell loaded), and there is no cross-origin
+// signal for when the list is ready, so a fixed delay calibrated against
+// that is the only way to know when to reveal it.
+const LOADING_MS = 5500;
 
 // The player is Apple's own UI and can't be restyled from outside, so the
 // design is the frame around it: the same hairline border and rounded corners
-// as the project previews, and a skeleton in that frame while it loads. 660px
-// is the widest Apple recommends for a playlist embed.
+// as the project previews. 660px is the widest Apple recommends for a
+// playlist embed.
+//
+// Because the player is slow and third-party, it isn't loaded until the
+// visitor asks for it: until then the frame shows the playlist cover and a
+// button, so the page opens instantly and nothing is downloaded from Apple.
 function IframeAppleMusic() {
    const { playlist } = useI18n();
+   const [started, setStarted] = useState(false);
    const [loaded, setLoaded] = useState(false);
+   const iframeRef = useRef<HTMLIFrameElement>(null);
 
    useEffect(() => {
+      if (!started) return;
+      // The button that was focused is gone now; keep keyboard users in the player.
+      iframeRef.current?.focus();
       const timer = setTimeout(() => setLoaded(true), LOADING_MS);
       return () => clearTimeout(timer);
-   }, []);
+   }, [started]);
 
    return (
       <div className="relative h-[450px] w-full max-w-[660px] overflow-hidden rounded-xl border border-border bg-muted/30">
-         {!loaded && (
+         {!started && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 p-6 text-center">
+               {/* eslint-disable-next-line @next/next/no-img-element */}
+               <img
+                  src={PlaylistData.cover}
+                  alt={playlist.coverAlt}
+                  width={320}
+                  height={320}
+                  decoding="async"
+                  className="size-36 rounded-xl object-cover shadow-lg sm:size-44"
+               />
+               <div className="flex flex-col gap-0.5">
+                  <p className="font-display text-lg font-semibold tracking-tight">{PlaylistData.name}</p>
+                  <p className="text-sm text-muted-foreground">{playlist.tagline}</p>
+               </div>
+               <div className="flex flex-col items-center gap-2">
+                  <Button
+                     color="primary"
+                     startContent={<Play size={16} aria-hidden="true" />}
+                     onPress={() => setStarted(true)}
+                  >
+                     {playlist.loadPlayer}
+                  </Button>
+                  <p className="max-w-xs text-xs text-muted-foreground">{playlist.loadHint}</p>
+               </div>
+            </div>
+         )}
+         {started && !loaded && (
             <div role="status" className="absolute inset-0 flex flex-col gap-5 p-5">
                <span className="sr-only">{playlist.loading}</span>
                <div aria-hidden="true" className="flex items-center gap-4">
@@ -47,15 +85,18 @@ function IframeAppleMusic() {
                </div>
             </div>
          )}
-         <iframe
-            title={playlist.embedTitle}
-            data-testid="embed-iframe"
-            className={`h-[450px] w-full transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
-            src={PlaylistData.embed}
-            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-            allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-         >
-         </iframe>
+         {started && (
+            <iframe
+               ref={iframeRef}
+               title={playlist.embedTitle}
+               data-testid="embed-iframe"
+               className={`h-[450px] w-full transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
+               src={PlaylistData.embed}
+               sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+               allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+            >
+            </iframe>
+         )}
       </div>
    )
 }

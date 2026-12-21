@@ -191,6 +191,10 @@ export const es: Dictionary = {
       back: "Volver al portafolio",
       loading: "Cargando playlist de Apple Music...",
       embedTitle: "Playlist de Kevin Morales en Apple Music",
+      view: "Ver playlist",
+      loadPlayer: "Cargar reproductor",
+      loadHint: "Carga el reproductor de Apple Music y puede tardar unos segundos.",
+      coverAlt: "Portada de la playlist Top Kefer: un cachorro sentado en un bus tomando un refresco con audífonos",
    },
    notFound: { title: "Esta página no se pudo encontrar", back: "Regresar a principal" },
 };

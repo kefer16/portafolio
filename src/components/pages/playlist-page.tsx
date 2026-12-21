@@ -16,7 +16,6 @@ function PlaylistPage({ locale }: Readonly<{ locale: Locale }>) {
 
    return (
       <>
-         <link rel="preconnect" href="https://embed.music.apple.com" />
          <HeaderSimply />
          <section aria-labelledby="playlist-title" className="flex-1 px-5 py-16 sm:px-8 sm:py-24">
             <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">

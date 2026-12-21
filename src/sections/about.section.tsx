@@ -1,5 +1,6 @@
 import FadeIn from "@/components/motion/fade-in";
 import ImageLightbox from "@/components/image-lightbox";
+import PlaylistPlayerCard from "@/components/playlist-player-card";
 import Section from "@/components/section";
 import TechStack from "@/components/tech-stack";
 import { ExperiencesData } from "@/data/experiencies.data";
@@ -80,6 +81,13 @@ function About({ dict }: Readonly<{ dict: Dictionary }>) {
                 <FadeIn className="flex flex-col gap-4">
                     <h3 className="font-display text-lg font-semibold tracking-tight">{dict.about.stackHeading}</h3>
                     <TechStack dict={dict} />
+                </FadeIn>
+                <FadeIn className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-1">
+                        <h3 className="font-display text-lg font-semibold tracking-tight">{dict.playlist.title}</h3>
+                        <p className="text-sm text-muted-foreground">{dict.playlist.tagline}</p>
+                    </div>
+                    <PlaylistPlayerCard dict={dict} />
                 </FadeIn>
             </div>
         </Section>
