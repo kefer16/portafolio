@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { Button } from "@heroui/button";
 import { Check, Copy } from "lucide-react";
+import { useI18n } from "@/i18n/provider";
 
 // A mailto: link does nothing on a desktop with no mail client configured,
 // so offer the address as copyable text too, with feedback that's also
 // announced to screen readers.
 function CopyEmailButton({ email }: { email: string }) {
+   const { contact } = useI18n();
    const [copied, setCopied] = useState(false);
 
    useEffect(() => {
@@ -33,10 +35,10 @@ function CopyEmailButton({ email }: { email: string }) {
             onPress={copy}
             startContent={copied ? <Check size={18} /> : <Copy size={18} />}
          >
-            {copied ? "Copiado" : "Copiar correo"}
+            {copied ? contact.copied : contact.copy}
          </Button>
          <span role="status" aria-live="polite" className="sr-only">
-            {copied ? "Correo copiado al portapapeles" : ""}
+            {copied ? contact.copiedAnnouncement : ""}
          </span>
       </>
    );

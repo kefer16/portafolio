@@ -3,13 +3,14 @@ import SkillCard from "@/components/skill-card";
 import { PresentationData } from "@/data/presentacion.data";
 import { TecnologyData } from "@/data/technologies.data";
 import { ISkill } from "@/types/technology.interface";
+import type { Dictionary } from "@/i18n/dictionaries/types";
 
-const GROUPS: { title: string; skills: ISkill[]; wide?: boolean }[] = [
-   { title: "Lenguajes", skills: TecnologyData.programming_languages },
-   { title: "Bases de datos", skills: TecnologyData.database_manager },
-   { title: "Marcado y diseño", skills: TecnologyData.layout_and_design },
-   { title: "Utilidades", skills: TecnologyData.utilities },
-   { title: "Frameworks", skills: TecnologyData.frameworks, wide: true },
+const GROUPS: { key: keyof Dictionary["about"]["groups"]; skills: ISkill[]; wide?: boolean }[] = [
+   { key: "languages", skills: TecnologyData.programming_languages },
+   { key: "databases", skills: TecnologyData.database_manager },
+   { key: "markup", skills: TecnologyData.layout_and_design },
+   { key: "utilities", skills: TecnologyData.utilities },
+   { key: "frameworks", skills: TecnologyData.frameworks, wide: true },
 ];
 
 // The main stack (the same list the hero shows) comes straight from the
@@ -23,11 +24,12 @@ const FEATURED = PresentationData.stack
 // Two levels: the main stack as large icon tiles, then everything else
 // grouped into cards. The group order keeps the grid free of orphans: 3
 // columns -> 3 + (1 + 2 wide), 2 columns -> 2 + 2 + 1 wide.
-function TechStack() {
+function TechStack({ dict }: Readonly<{ dict: Dictionary }>) {
+   const { techMain, techAll, groups } = dict.about;
    return (
       <div className="flex flex-col gap-10">
          <div className="flex flex-col gap-4">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Stack principal</h4>
+            <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{techMain}</h4>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                {FEATURED.map((skill, index) => (
                   <li key={skill.name}>
@@ -46,16 +48,16 @@ function TechStack() {
          </div>
 
          <div className="flex flex-col gap-4">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Todas las tecnologías</h4>
+            <h4 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{techAll}</h4>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                {GROUPS.map((group) => (
-                  <FadeIn key={group.title} className={group.wide ? "md:col-span-2" : ""}>
+                  <FadeIn key={group.key} className={group.wide ? "md:col-span-2" : ""}>
                      <section
-                        aria-label={group.title}
+                        aria-label={groups[group.key]}
                         className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-card/50 p-5"
                      >
                         <header className="flex items-baseline justify-between gap-3">
-                           <h5 className="font-display text-base font-semibold tracking-tight">{group.title}</h5>
+                           <h5 className="font-display text-base font-semibold tracking-tight">{groups[group.key]}</h5>
                            <span aria-hidden="true" className="font-mono text-xs text-muted-foreground">
                               {String(group.skills.length).padStart(2, "0")}
                            </span>

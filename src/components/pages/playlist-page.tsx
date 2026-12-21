@@ -1,17 +1,12 @@
-import type { Metadata } from "next";
 import HeaderSimply from "@/components/header-simply";
-import { buildPageMetadata } from "@/data/metadata.data";
 import IframeAppleMusic from "@/components/iframe-apple-music";
 import { Card } from "@heroui/card"
 import { Image } from "@heroui/image"
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/get-dictionary";
 
-export const metadata: Metadata = buildPageMetadata({
-   path: "/playlist",
-   title: "Playlist",
-   description: "Mi playlist en Apple Music.",
-});
-
-function LinksPage() {
+function PlaylistPage({ locale }: Readonly<{ locale: Locale }>) {
+   const { playlist } = getDictionary(locale);
 
    return (
       <>
@@ -25,25 +20,22 @@ function LinksPage() {
                         src="/foto.jpg"
                         width={120}
                         height={120}
-                        alt={`foto de kefer`}
+                        alt={playlist.photoAlt}
                         loading="lazy"
                         radius="full"
                      />
                   </div>
                   <div className="text-center gap-2">
                      <h1 className="text-xl font-bold text-center">@kefer.dev</h1>
-                     <p className="text-base text-muted-foreground">De todo un poco...</p>
+                     <p className="text-base text-muted-foreground">{playlist.tagline}</p>
                   </div>
                </div>
                <div className="flex flex-col">
                   <div className="rounded-lg flex flex-col gap-2 overflow-hidden">
-                     <p className="text-base text-foreground text-center">Playlist</p>
+                     <p className="text-base text-foreground text-center">{playlist.heading}</p>
 
                      <IframeAppleMusic />
                   </div>
-
-                  {/* <Button startContent={<Github size={18} strokeWidth={2} color="#fff" />} as={Link} href="https://github.com/kefer16?tab=repositories" target="_blank" radius="lg" className="bg-black hover:scale-105" >Github</Button> */}
-
                </div>
             </Card>
          </div>
@@ -52,4 +44,4 @@ function LinksPage() {
    )
 }
 
-export default LinksPage
+export default PlaylistPage

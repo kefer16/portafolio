@@ -2,13 +2,16 @@ import { ExternalLink } from "lucide-react";
 import GithubIcon from "@/components/icons/github-icon";
 import LinkButton from "@/components/link-button";
 import { IProject } from "@/types/project.interface";
+import type { Dictionary } from "@/i18n/dictionaries/types";
+import { format } from "@/i18n/config";
 
 // One featured project as a row: preview next to the category, title, what
 // it does, stack and actions. No card chrome - just a bordered image, so the
 // list reads as a clean sequence; `reverse` flips the sides on alternate
 // rows for rhythm. Missing demo / repo links are simply left out (the
 // section says once that some projects have no public demo).
-function ProjectCard({ project, reverse }: IProjectCard) {
+function ProjectCard({ project, reverse, dict }: IProjectCard) {
+   const text = dict.projects;
    const { title, category, alt, src, highlights, technologies, url } = project;
    const hasDemo = Boolean(url.live_demo);
    const hasRepo = Boolean(url.github);
@@ -39,7 +42,7 @@ function ProjectCard({ project, reverse }: IProjectCard) {
                   <li key={highlight}>{highlight}</li>
                ))}
             </ul>
-            <ul aria-label={`Tecnologías de ${title}`} className="flex flex-wrap gap-2">
+            <ul aria-label={format(text.techAria, { title })} className="flex flex-wrap gap-2">
                {technologies.map((technology) => (
                   <li
                      key={technology}
@@ -58,9 +61,9 @@ function ProjectCard({ project, reverse }: IProjectCard) {
                      color="primary"
                      size="sm"
                      endContent={<ExternalLink size={14} />}
-                     aria-label={`Ver demo de ${title} (se abre en una pestaña nueva)`}
+                     aria-label={format(text.demoAria, { title })}
                   >
-                     Ver demo
+                     {text.viewDemo}
                   </LinkButton>
                )}
                {hasRepo && (
@@ -70,9 +73,9 @@ function ProjectCard({ project, reverse }: IProjectCard) {
                      variant="bordered"
                      size="sm"
                      startContent={<GithubIcon size={14} />}
-                     aria-label={`Código de ${title} en GitHub (se abre en una pestaña nueva)`}
+                     aria-label={format(text.codeAria, { title })}
                   >
-                     Código
+                     {text.code}
                   </LinkButton>
                )}
             </div>
@@ -85,6 +88,7 @@ function ProjectCard({ project, reverse }: IProjectCard) {
 interface IProjectCard {
    project: IProject
    reverse?: boolean
+   dict: Dictionary
 }
 
 export default ProjectCard

@@ -1,11 +1,12 @@
 import { IExperience } from "@/types/experience.interface"
+import type { Dictionary } from "@/i18n/dictionaries/types"
+import { format } from "@/i18n/config"
 
 // One row of the experience list: dates in a fixed left column, then role,
 // company, what was done and the stack. The current job gets a small badge
 // so "where am I now" reads at a glance.
-function ExperienceCard({ experience }: IExperienceCard) {
-   const { job_position, company, time, descriptions, technologies } = experience;
-   const isCurrent = /actualidad/i.test(time);
+function ExperienceCard({ experience, dict }: IExperienceCard) {
+   const { job_position, company, time, descriptions, technologies, current: isCurrent } = experience;
 
    return (
       <div className="grid gap-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-8">
@@ -13,7 +14,7 @@ function ExperienceCard({ experience }: IExperienceCard) {
             <time className="font-mono text-xs text-muted-foreground">{time}</time>
             {isCurrent && (
                <span className="rounded-md bg-primary/15 px-2 py-0.5 font-mono text-xs text-foreground ring-1 ring-primary/40">
-                  Actual
+                  {dict.experience.current}
                </span>
             )}
          </div>
@@ -28,7 +29,7 @@ function ExperienceCard({ experience }: IExperienceCard) {
                ))}
             </ul>
             {technologies.length > 0 && (
-               <ul aria-label={`Tecnologías en ${company}`} className="flex flex-wrap gap-2">
+               <ul aria-label={format(dict.experience.techAria, { company })} className="flex flex-wrap gap-2">
                   {technologies.map((technology) => (
                      <li
                         key={technology}
@@ -46,6 +47,7 @@ function ExperienceCard({ experience }: IExperienceCard) {
 
 interface IExperienceCard {
    experience: IExperience
+   dict: Dictionary
 }
 
 export default ExperienceCard

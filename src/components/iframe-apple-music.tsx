@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "@/i18n/provider";
 
 // The iframe's onLoad event can fire before React attaches the listener
 // (a race condition when the browser has the embed cached), so it can't be
@@ -11,6 +12,7 @@ import { useEffect, useState } from "react";
 const LOADING_MS = 3500;
 
 function IframeAppleMusic() {
+   const { playlist } = useI18n();
    const [loaded, setLoaded] = useState(false);
 
    useEffect(() => {
@@ -23,7 +25,7 @@ function IframeAppleMusic() {
          {!loaded && (
             <div className="absolute inset-0 rounded-2xl bg-default-100 flex flex-col items-center justify-center gap-3">
                <div className="h-8 w-8 rounded-full border-2 border-default-300 border-t-primary animate-spin" />
-               <p className="text-muted-foreground text-sm">Cargando playlist de Apple Music...</p>
+               <p className="text-muted-foreground text-sm">{playlist.loading}</p>
             </div>
          )}
          <iframe

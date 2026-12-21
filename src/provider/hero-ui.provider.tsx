@@ -2,9 +2,11 @@
 
 import { HeroUIProvider } from '@heroui/react'
 
-export default function HeroUIProviders({ children }: { children: React.ReactNode }) {
+// `locale` is the BCP 47 tag HeroUI (react-aria) uses for its own built-in
+// labels and number/date formatting.
+export default function HeroUIProviders({ children, locale }: { children: React.ReactNode; locale: string }) {
    return (
-      <HeroUIProvider>
+      <HeroUIProvider locale={locale}>
          {children}
       </HeroUIProvider>
    )

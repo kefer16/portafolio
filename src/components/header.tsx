@@ -4,6 +4,9 @@ import { MenusData } from "@/data/menus.data";
 import { IMenu } from "@/types/menu.interface";
 import Logo from "@/components/logo";
 import ThemeToggle from "@/components/theme-toggle";
+import LanguageSwitcher from "@/components/language-switcher";
+import { localizedHref } from "@/i18n/config";
+import { useI18n } from "@/i18n/provider";
 import { Link } from "@heroui/link";
 import { Fragment, useState } from "react";
 import { Dot } from "lucide-react";
@@ -20,6 +23,7 @@ function navLinkClass(isActive: boolean) {
 }
 
 function Header() {
+   const { locale, nav, a11y } = useI18n();
    const [isMenuOpen, setIsMenuOpen] = useState(false);
    const menus = MenusData;
    const activeId = useActiveSection(menus.map((menu) => menu.link.slice(2)));
@@ -44,10 +48,11 @@ function Header() {
          >
             <NavbarContent justify="start" className="gap-3">
                <NavbarMenuToggle
-                  aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                  aria-label={isMenuOpen ? a11y.closeMenu : a11y.openMenu}
+                  srOnlyText={isMenuOpen ? a11y.closeMenu : a11y.openMenu}
                   className="sm:hidden"
                />
-               <NavbarBrand as={Link} href={"/#presentation"} aria-label="Ir al inicio" className="text-foreground">
+               <NavbarBrand as={Link} href={localizedHref(locale, "/#presentation")} aria-label={a11y.goToTop} className="text-foreground">
                   <Logo />
                </NavbarBrand>
             </NavbarContent>
@@ -65,15 +70,18 @@ function Header() {
                            <Link
                               className={navLinkClass(menu.link.slice(2) === activeId)}
                               color="foreground"
-                              href={menu.link}
+                              href={localizedHref(locale, menu.link)}
                               aria-current={menu.link.slice(2) === activeId ? "location" : undefined}>
-                              {menu.name}
+                              {nav[menu.key]}
                            </Link>
                         </NavbarItem>
                      </Fragment>
                   ))
                }
                <NavbarItem aria-hidden="true" className="mx-2 hidden h-5 w-px bg-border sm:block" />
+               <NavbarItem>
+                  <LanguageSwitcher />
+               </NavbarItem>
                <NavbarItem>
                   <ThemeToggle />
                </NavbarItem>
@@ -83,14 +91,14 @@ function Header() {
                {MenusData.map((item, index) => (
                   <NavbarMenuItem key={`${item}-${index}`}>
                      <Link
-                        href={item.link}
+                        href={localizedHref(locale, item.link)}
                         className={`w-full ${item.link.slice(2) === activeId ? "font-semibold text-foreground" : "text-muted-foreground"}`}
                         color="foreground"
                         aria-current={item.link.slice(2) === activeId ? "location" : undefined}
                         onClick={() => setIsMenuOpen(false)}
                         size="lg"
                      >
-                        {item.name}
+                        {nav[item.key]}
                      </Link>
                   </NavbarMenuItem>
                ))}

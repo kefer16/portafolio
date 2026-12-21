@@ -2,6 +2,8 @@
 
 import { useRef } from "react";
 import { X } from "lucide-react";
+import { format } from "@/i18n/config";
+import { useI18n } from "@/i18n/provider";
 
 interface ImageLightboxProps {
    src: string;
@@ -16,6 +18,7 @@ interface ImageLightboxProps {
 // backdrop is dispatched with the dialog itself as target), and the page's
 // scroll is locked while it's open.
 function ImageLightbox({ src, alt, width, height }: ImageLightboxProps) {
+   const { a11y } = useI18n();
    const dialogRef = useRef<HTMLDialogElement>(null);
 
    return (
@@ -26,7 +29,7 @@ function ImageLightbox({ src, alt, width, height }: ImageLightboxProps) {
                document.body.style.overflow = "hidden";
                dialogRef.current?.showModal();
             }}
-            aria-label={`Ampliar imagen: ${alt}`}
+            aria-label={format(a11y.enlargeImage, { alt })}
             className="block cursor-zoom-in overflow-hidden rounded-xl border border-border bg-white transition-shadow hover:shadow-lg"
          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -50,7 +53,7 @@ function ImageLightbox({ src, alt, width, height }: ImageLightboxProps) {
                <button
                   type="button"
                   onClick={() => dialogRef.current?.close()}
-                  aria-label="Cerrar imagen"
+                  aria-label={a11y.closeImage}
                   className="absolute right-2 top-2 flex size-9 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-black"
                >
                   <X size={18} />

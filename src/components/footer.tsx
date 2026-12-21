@@ -2,8 +2,9 @@ import { Link } from "@heroui/link";
 import { Mail } from "lucide-react";
 import { PresentationData } from "@/data/presentacion.data";
 import GithubIcon from "@/components/icons/github-icon";
+import type { Dictionary } from "@/i18n/dictionaries/types";
 
-function Footer() {
+function Footer({ dict }: Readonly<{ dict: Dictionary }>) {
    const { email, last_name } = PresentationData;
    const year = new Date().getFullYear();
 
@@ -15,14 +16,14 @@ function Footer() {
                <Link
                   isExternal
                   href="https://github.com/kefer16"
-                  aria-label="GitHub de Kevin Morales"
+                  aria-label={dict.footer.githubAria}
                   color="foreground"
                >
                   <GithubIcon size={20} />
                </Link>
                <Link
                   href={`mailto:${email}`}
-                  aria-label="Enviar correo a Kevin Morales"
+                  aria-label={dict.footer.emailAria}
                   color="foreground"
                >
                   <Mail size={20} strokeWidth={2} />

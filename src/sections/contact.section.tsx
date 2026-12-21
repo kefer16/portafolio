@@ -5,16 +5,18 @@ import FadeIn from "@/components/motion/fade-in";
 import LinkButton from "@/components/link-button";
 import Section from "@/components/section";
 import { PresentationData } from "@/data/presentacion.data";
+import type { Dictionary } from "@/i18n/dictionaries/types";
 
-function Contact() {
+function Contact({ dict }: Readonly<{ dict: Dictionary }>) {
    const { email, frontend_mentor } = PresentationData;
+   const { contact } = dict;
 
    return (
-      <Section id="contact" title="Contacto">
+      <Section id="contact" title={contact.title}>
          <FadeIn className="flex flex-col gap-8">
             <div className="flex flex-col gap-3">
                <p className="max-w-prose text-lg leading-relaxed text-muted-foreground">
-                  ¿Tienes una oferta o un proyecto en mente? Escríbeme.
+                  {contact.text}
                </p>
                <a
                   href={`mailto:${email}`}
@@ -30,7 +32,7 @@ function Contact() {
                   size="lg"
                   startContent={<Mail size={18} color="#fff" />}
                >
-                  Enviar correo
+                  {contact.send}
                </LinkButton>
                <CopyEmailButton email={email} />
                <LinkButton
@@ -39,7 +41,7 @@ function Contact() {
                   variant="light"
                   size="lg"
                   startContent={<GithubIcon size={18} />}
-                  aria-label="GitHub de Kevin Morales (se abre en una pestaña nueva)"
+                  aria-label={contact.githubAria}
                >
                   GitHub
                </LinkButton>
@@ -49,7 +51,7 @@ function Contact() {
                   variant="light"
                   size="lg"
                   endContent={<ExternalLink size={16} />}
-                  aria-label="Perfil de Frontend Mentor (se abre en una pestaña nueva)"
+                  aria-label={contact.frontendMentorAria}
                >
                   Frontend Mentor
                </LinkButton>

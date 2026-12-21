@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { Button } from "@heroui/button";
 import { ArrowUp } from "lucide-react";
+import { useI18n } from "@/i18n/provider";
 
 // Appears once you've scrolled about a screen down. While hidden it's
 // removed from the tab order and the accessibility tree (inert) so keyboard
 // users don't land on an invisible control.
 function BackToTop() {
+   const { a11y } = useI18n();
    const [visible, setVisible] = useState(false);
 
    useEffect(() => {
@@ -29,7 +31,7 @@ function BackToTop() {
             variant="bordered"
             radius="full"
             size="lg"
-            aria-label="Volver arriba"
+            aria-label={a11y.backToTop}
             className="bg-background/70 backdrop-blur-md"
             onPress={() => window.scrollTo({ top: 0 })}
          >
