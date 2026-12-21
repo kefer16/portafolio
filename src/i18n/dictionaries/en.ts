@@ -29,9 +29,7 @@ export const en: Dictionary = {
       greeting: "Hi, I'm",
       viewProjects: "View projects",
       downloadCv: "Download CV",
-      // TODO(contenido): this is still the Spanish CV. Add an English one
-      // (e.g. /cv/cv-2026-web-en.pdf) and point this at it.
-      cvHref: "/cv/cv-2026-web.pdf",
+      cvHref: "/cv/cv-2027-web-en.pdf",
       mainStack: "Main stack",
       githubAria: "Kevin Morales's GitHub profile (opens in a new tab)",
       emailAria: "Email Kevin Morales",

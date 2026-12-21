@@ -29,7 +29,7 @@ export const es: Dictionary = {
       greeting: "Hola, soy",
       viewProjects: "Ver proyectos",
       downloadCv: "Descargar CV",
-      cvHref: "/cv/cv-2026-web.pdf",
+      cvHref: "/cv/cv-2027-web-es.pdf",
       mainStack: "Stack principal",
       githubAria: "GitHub de Kevin Morales (se abre en una pestaña nueva)",
       emailAria: "Enviar correo a Kevin Morales",
