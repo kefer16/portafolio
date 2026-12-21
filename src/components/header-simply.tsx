@@ -10,9 +10,9 @@ function HeaderSimply() {
       // sticky on this wrapper too, not just the Navbar - see header.tsx for
       // why a plain "relative" div here defeats HeroUI's own sticky Navbar.
       <div className="sticky top-0 z-40 relative">
-         <Navbar isBlurred isBordered >
+         <Navbar isBlurred isBordered classNames={{ wrapper: "max-w-[76rem] px-5 sm:px-8" }}>
             <NavbarContent justify="start" >
-               <NavbarBrand as={Link} href={"/#presentation"}>
+               <NavbarBrand as={Link} href={"/#presentation"} aria-label="Ir al inicio" className="text-foreground">
                   <Logo />
                </NavbarBrand>
             </NavbarContent>
