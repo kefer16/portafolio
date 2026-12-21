@@ -5,7 +5,7 @@ export const PresentationData: IPresentacion = {
    last_name: "Kevin Fernando Morales Figueroa",
    role: "Desarrollador de software",
    education: "Técnico en Computación e Informática",
-   presentation: "Más de dos años desarrollando, manteniendo y optimizando aplicaciones web y de escritorio. Construyo soluciones robustas, escalables y sostenibles, con experiencia en frontend y backend.",
+   presentation: "Más de dos años desarrollando, manteniendo y optimizando aplicaciones web y de escritorio. Construyo soluciones robustas, escalables y sostenibles, con experiencia en frontend y backend, e integro la IA en mi flujo de desarrollo.",
    about: "Un profesional en desarrollo de software con más de dos años de experiencia en el desarrollo, mantenimiento y optimización de aplicaciones web y de escritorio. Especializado en la implementación de soluciones robustas, escalables y sostenibles, con experiencia en tecnologías de frontend y backend.",
    stack: ["React", "TypeScript", "Angular", "NestJS", "C#"],
    email: "morafi.1999.16@gmail.com",

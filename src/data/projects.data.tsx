@@ -6,6 +6,25 @@ import { IProject } from "@/types/project.interface";
 // same generic "sitio web / aplicación / tienda" sentence.
 export const ProjectData: IProject[] = [
    {
+      id: 4,
+      title: "Pulso",
+      // TODO(contenido): the tags are what the site itself reveals (it's built
+      // with Astro, hosted on Railway). Add the stack of the Mac app if you
+      // want it listed too.
+      category: "App para Mac · Hecho con IA",
+      alt: "Captura del sitio de Pulso, visualizador de música para Mac",
+      src: "/projects/pulso-visualizer.webp",
+      highlights: [
+         "Visualizador de música para Mac: convierte lo que suena en imágenes que se mueven con cada golpe y se adaptan al género de cada canción.",
+         "Desarrollado con apoyo de IA. Incluye su sitio de presentación en español e inglés, con la descarga de la app.",
+      ],
+      technologies: ["IA", "Astro", "Railway"],
+      url: {
+         live_demo: "https://pulso-visualizer.up.railway.app/",
+         github: "",
+      }
+   },
+   {
       id: 1,
       title: "Buscador de Países",
       // TODO(contenido): "Reto de Frontend Mentor" is inferred from the demo's
