@@ -84,3 +84,31 @@
       @apply scroll-smooth;
    }
 }
+
+/* Hero headline: each word rises and sharpens into place, staggered by its
+   --i index. Plain CSS (not JS) so it starts on first paint, and so there is
+   no hand-off flicker when it finishes. */
+@keyframes headline-word-in {
+   from {
+      opacity: 0;
+      transform: translateY(0.45em);
+      filter: blur(8px);
+   }
+   to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+   }
+}
+
+.headline-word {
+   display: inline-block;
+   animation: headline-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+   animation-delay: calc(var(--i) * 80ms + 50ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .headline-word {
+      animation: none;
+   }
+}

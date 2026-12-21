@@ -1,6 +1,6 @@
 "use client";
 
-import TypographyH1 from "@/components/typography-h1";
+import AnimatedHeadline from "@/components/animated-headline";
 import GithubIcon from "@/components/icons/github-icon";
 import { ArrowDownToLine, Mail } from "lucide-react";
 import Link from "next/link";
@@ -23,13 +23,13 @@ function Banner() {
       <div className="px-5 sm:px-8">
          <div className="mx-auto grid w-full max-w-6xl items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
             <div className="flex flex-col gap-7">
-               <motion.div {...reveal(0)}>
-                  <TypographyH1>
-                     <span className="font-medium text-muted-foreground">Hola, soy</span>{" "}
-                     {short_name},{" "}
-                     <span className="text-primary">{role.toLowerCase()}.</span>
-                  </TypographyH1>
-               </motion.div>
+               <AnimatedHeadline
+                  parts={[
+                     { text: "Hola, soy", className: "font-medium text-muted-foreground" },
+                     { text: `${short_name},` },
+                     { text: `${role.toLowerCase()}.`, className: "text-primary" },
+                  ]}
+               />
 
                <motion.p {...reveal(0.16)} className="max-w-xl text-lg leading-relaxed text-muted-foreground">
                   {presentation}
