@@ -1,10 +1,16 @@
+import Link from "next/link";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import FadeIn from "@/components/motion/fade-in";
 import HeaderSimply from "@/components/header-simply";
 import IframeAppleMusic from "@/components/iframe-apple-music";
-import { Card } from "@heroui/card"
-import { Image } from "@heroui/image"
-import type { Locale } from "@/i18n/config";
+import LinkButton from "@/components/link-button";
+import { PlaylistData } from "@/data/playlist.data";
+import { Locale, localizedHref } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
+// The portfolio's own layout, on a page of its own: the same two columns as
+// every home section (a narrow sticky column for the heading and actions,
+// the content beside it), the same type roles and hairlines. No card.
 function PlaylistPage({ locale }: Readonly<{ locale: Locale }>) {
    const { playlist } = getDictionary(locale);
 
@@ -12,34 +18,40 @@ function PlaylistPage({ locale }: Readonly<{ locale: Locale }>) {
       <>
          <link rel="preconnect" href="https://embed.music.apple.com" />
          <HeaderSimply />
-         <div className="flex justify-center items-center min-h-[calc(100vh-65px)] px-1 py-4">
-            <Card shadow="sm" className="w-full md:w-[500px] bg-card border border-border py-8 px-4 flex flex-col gap-4">
-               <div className="flex flex-col items-center gap-2">
-                  <div className="flex flex-col gap-2">
-                     <Image
-                        src="/foto.jpg"
-                        width={120}
-                        height={120}
-                        alt={playlist.photoAlt}
-                        loading="lazy"
-                        radius="full"
-                     />
+         <section aria-labelledby="playlist-title" className="flex-1 px-5 py-16 sm:px-8 sm:py-24">
+            <div className="mx-auto grid w-full max-w-6xl gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
+               <FadeIn className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
+                  <div className="flex flex-col gap-3">
+                     <p className="font-mono text-xs tracking-wider text-muted-foreground">{PlaylistData.handle}</p>
+                     <h1 id="playlist-title" className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                        {playlist.title}
+                     </h1>
+                     <p className="text-sm leading-relaxed text-muted-foreground">{playlist.tagline}</p>
                   </div>
-                  <div className="text-center gap-2">
-                     <h1 className="text-xl font-bold text-center">@kefer.dev</h1>
-                     <p className="text-base text-muted-foreground">{playlist.tagline}</p>
+                  <div className="flex flex-col items-start gap-4">
+                     <LinkButton
+                        href={PlaylistData.url}
+                        external
+                        color="primary"
+                        size="md"
+                        endContent={<ExternalLink size={14} />}
+                     >
+                        {playlist.open}
+                     </LinkButton>
+                     <Link
+                        href={localizedHref(locale, "/")}
+                        className="inline-flex items-center gap-2 text-sm text-muted-foreground underline decoration-border decoration-2 underline-offset-4 transition-colors hover:text-foreground hover:decoration-primary"
+                     >
+                        <ArrowLeft size={14} aria-hidden="true" />
+                        {playlist.back}
+                     </Link>
                   </div>
-               </div>
-               <div className="flex flex-col">
-                  <div className="rounded-lg flex flex-col gap-2 overflow-hidden">
-                     <p className="text-base text-foreground text-center">{playlist.heading}</p>
-
-                     <IframeAppleMusic />
-                  </div>
-               </div>
-            </Card>
-         </div>
-
+               </FadeIn>
+               <FadeIn delay={0.1} className="min-w-0">
+                  <IframeAppleMusic />
+               </FadeIn>
+            </div>
+         </section>
       </>
    )
 }

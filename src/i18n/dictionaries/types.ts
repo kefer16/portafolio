@@ -106,6 +106,6 @@ export interface Dictionary {
       frontendMentorAria: string;
    };
    footer: { githubAria: string; emailAria: string };
-   playlist: { tagline: string; heading: string; loading: string; photoAlt: string };
+   playlist: { title: string; tagline: string; open: string; back: string; loading: string; embedTitle: string };
    notFound: { title: string; back: string };
 }

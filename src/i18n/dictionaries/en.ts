@@ -178,10 +178,12 @@ export const en: Dictionary = {
    },
    footer: { githubAria: "Kevin Morales's GitHub", emailAria: "Email Kevin Morales" },
    playlist: {
+      title: "Playlist",
       tagline: "A bit of everything...",
-      heading: "Playlist",
+      open: "Open in Apple Music",
+      back: "Back to portfolio",
       loading: "Loading Apple Music playlist...",
-      photoAlt: "photo of kefer",
+      embedTitle: "Kevin Morales's playlist on Apple Music",
    },
    notFound: { title: "This page could not be found", back: "Back to home" },
 };

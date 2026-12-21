@@ -185,10 +185,12 @@ export const es: Dictionary = {
    },
    footer: { githubAria: "GitHub de Kevin Morales", emailAria: "Enviar correo a Kevin Morales" },
    playlist: {
+      title: "Playlist",
       tagline: "De todo un poco...",
-      heading: "Playlist",
+      open: "Abrir en Apple Music",
+      back: "Volver al portafolio",
       loading: "Cargando playlist de Apple Music...",
-      photoAlt: "foto de kefer",
+      embedTitle: "Playlist de Kevin Morales en Apple Music",
    },
    notFound: { title: "Esta página no se pudo encontrar", back: "Regresar a principal" },
 };
