@@ -9,14 +9,13 @@ function Project() {
     return (
         <Section
             id="projects"
-            eyebrow="Portafolio"
-            title="Proyectos destacados"
-            description="Algunos de los proyectos en los que he trabajado, con su stack y el enlace a la demo cuando está disponible."
+            title="Proyectos"
+            description="Una selección de lo que he construido. Los proyectos sin enlace no tienen demo pública."
         >
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="flex flex-col gap-16 sm:gap-20">
                 {projects.map((project, index) => (
-                    <FadeIn key={project.id} className="h-full" delay={(index % 2) * 0.1}>
-                        <ProjectCard project={project} />
+                    <FadeIn key={project.id}>
+                        <ProjectCard project={project} reverse={index % 2 === 1} />
                     </FadeIn>
                 ))}
             </div>

@@ -64,9 +64,8 @@ export function buildPageMetadata({ path, title, description = DESCRIPTION }: Pa
    };
 }
 
-// All themes are dark scenes, so the browser UI (mobile address bar) follows
-// the space theme's near-black background.
+// Dark is the default mode, so the browser UI (mobile address bar) follows
+// its background. color-scheme is left to next-themes, which sets it per mode.
 export const ViewportData: Viewport = {
-   themeColor: "#03040e",
-   colorScheme: "dark",
+   themeColor: "#09090b",
 };

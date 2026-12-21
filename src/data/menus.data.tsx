@@ -1,28 +1,25 @@
 import { IMenu } from "@/types/menu.interface";
 
+// No "Inicio": the logo already links to the top, which is the usual
+// pattern, and it leaves the nav for the sections that matter.
 export const MenusData: IMenu[] = [
    {
       id: 1,
-      link: "/#presentation",
-      name: "Inicio"
-   },
-   {
-      id: 2,
       link: "/#projects",
       name: "Proyectos"
    },
    {
-      id: 3,
+      id: 2,
       link: "/#experience",
       name: "Experiencia"
    },
    {
-      id: 4,
-      link: "/#technologies",
-      name: "Tecnologías"
+      id: 3,
+      link: "/#about",
+      name: "Sobre mí"
    },
    {
-      id: 5,
+      id: 4,
       link: "/#contact",
       name: "Contacto"
    },

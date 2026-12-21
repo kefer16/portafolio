@@ -3,150 +3,73 @@
 @tailwind utilities;
 
 @layer base {
-   /* Space theme's palette is the default (:root) - it's also defaultTheme,
-      so this is what briefly shows before next-themes' script picks the
-      stored theme, and there's no visible flash either way. */
+   /* Light mode (the :root default is only what shows in the instant before
+      next-themes applies the stored class; the site defaults to dark). */
    :root {
-      --background: 230 65% 3.36%;
-      --foreground: 230 10% 97.1%;
+      --background: 0 0% 100%;
+      --foreground: 240 10% 4%;
 
-      --muted: 230 50% 12.6%;
-      --muted-foreground: 230 10% 54.2%;
+      --muted: 240 5% 96%;
+      --muted-foreground: 240 4% 38%;
 
-      --popover: 230 45% 5.46%;
-      --popover-foreground: 230 10% 97.1%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 240 10% 4%;
 
-      --card: 230 45% 5.46%;
-      --card-foreground: 230 10% 97.1%;
+      --card: 0 0% 100%;
+      --card-foreground: 240 10% 4%;
 
-      --border: 230 50% 12.6%;
-      --input: 230 50% 12.6%;
+      --border: 240 6% 90%;
+      --input: 240 6% 90%;
 
-      --primary: 230 100% 42%;
-      --primary-foreground: 230 10% 97.1%;
+      --primary: 221 83% 53%;
+      --primary-foreground: 0 0% 100%;
 
-      --secondary: 230 50% 12.6%;
-      --secondary-foreground: 230 10% 97.1%;
+      --secondary: 240 5% 96%;
+      --secondary-foreground: 240 6% 10%;
 
-      --accent: 230 50% 12.6%;
-      --accent-foreground: 230 10% 97.1%;
+      --accent: 240 5% 96%;
+      --accent-foreground: 240 6% 10%;
 
-      --destructive: 0 62.8% 30.6%;
-      --destructive-foreground: 230 10% 97.1%;
+      --destructive: 0 72% 51%;
+      --destructive-foreground: 0 0% 100%;
 
-      --ring: 230 100% 42%;
+      --ring: 221 83% 53%;
       --radius: 0.75rem;
    }
 
-   .halloween {
-      --background: 270 45% 5%;
-      --foreground: 270 15% 94%;
+   /* Dark mode: near-black neutral with a very slight cool tint and one blue
+      accent. */
+   .dark {
+      --background: 240 10% 4%;
+      --foreground: 0 0% 96%;
 
-      --muted: 270 30% 14%;
-      --muted-foreground: 270 15% 68%;
+      --muted: 240 6% 12%;
+      --muted-foreground: 240 5% 66%;
 
-      --popover: 270 42% 7%;
-      --popover-foreground: 270 15% 94%;
+      --popover: 240 8% 7%;
+      --popover-foreground: 0 0% 96%;
 
-      --card: 270 42% 7%;
-      --card-foreground: 270 15% 94%;
+      --card: 240 8% 7%;
+      --card-foreground: 0 0% 96%;
 
-      --border: 270 30% 16%;
-      --input: 270 30% 16%;
+      --border: 240 5% 16%;
+      --input: 240 5% 16%;
 
-      /* White label on the bright pumpkin orange is a deliberate choice: it
-         matches the white icon on the theme button, at ~2.7:1 contrast. */
-      --primary: 25 90% 55%;
+      --primary: 221 83% 53%;
       --primary-foreground: 0 0% 100%;
 
-      --secondary: 280 45% 20%;
-      --secondary-foreground: 270 15% 94%;
+      --secondary: 240 6% 12%;
+      --secondary-foreground: 0 0% 96%;
 
-      --accent: 90 55% 45%;
-      --accent-foreground: 270 45% 5%;
+      --accent: 240 6% 12%;
+      --accent-foreground: 0 0% 96%;
 
-      --destructive: 0 70% 40%;
-      --destructive-foreground: 270 15% 94%;
+      --destructive: 0 62.8% 30.6%;
+      --destructive-foreground: 0 0% 96%;
 
-      --ring: 25 90% 55%;
-   }
-
-   /* Christmas, take two: a snowy village at dusk instead of a bright noon
-      sky. Everything - the indigo-to-amber horizon gradient, the evergreen
-      primary, the red secondary, the gold accent - is picked to give the
-      village's lit windows and the string lights something dark to glow
-      against, the same reason the halloween pumpkins pop against near-black
-      instead of daylight. */
-   .christmas {
-      --background: 250 45% 16%;
-      --foreground: 250 20% 96%;
-
-      --muted: 250 30% 26%;
-      --muted-foreground: 250 15% 68%;
-
-      --popover: 250 40% 20%;
-      --popover-foreground: 250 20% 96%;
-
-      --card: 250 40% 20%;
-      --card-foreground: 250 20% 96%;
-
-      --border: 250 25% 24%;
-      --input: 250 25% 24%;
-
-      --primary: 155 55% 38%;
-      --primary-foreground: 0 0% 100%;
-
-      --secondary: 355 65% 45%;
-      --secondary-foreground: 0 0% 100%;
-
-      --accent: 45 85% 55%;
-      --accent-foreground: 250 45% 12%;
-
-      --destructive: 355 70% 40%;
-      --destructive-foreground: 0 0% 100%;
-
-      --ring: 155 55% 38%;
-   }
-
-   /* Fiestas Patrias (Peru, July 28-29): the flag's red and white on a
-      deep wine-black, with the escudo's gold as the third note. Red is
-      the one saturated color that has to pop against the dark - the same
-      role the windows and the pumpkin glow play elsewhere - so primary is
-      the flag red itself (white text on it is 5.2:1) and secondary flips
-      to cream-with-dark-text, which puts the two hero buttons in the
-      flag's red/white pairing. */
-   .patrias {
-      --background: 350 40% 7%;
-      --foreground: 30 20% 96%;
-
-      --muted: 350 30% 15%;
-      --muted-foreground: 350 12% 70%;
-
-      --popover: 350 38% 10%;
-      --popover-foreground: 30 20% 96%;
-
-      --card: 350 38% 10%;
-      --card-foreground: 30 20% 96%;
-
-      --border: 350 28% 18%;
-      --input: 350 28% 18%;
-
-      --primary: 355 86% 46%;
-      --primary-foreground: 0 0% 100%;
-
-      --secondary: 30 30% 92%;
-      --secondary-foreground: 350 40% 10%;
-
-      --accent: 43 90% 55%;
-      --accent-foreground: 350 40% 8%;
-
-      --destructive: 0 70% 40%;
-      --destructive-foreground: 0 0% 100%;
-
-      --ring: 355 86% 46%;
+      --ring: 221 83% 53%;
    }
 }
-
 
 @layer base {
    * {
@@ -157,66 +80,7 @@
       @apply bg-background text-foreground;
    }
 
-   /* Christmas's dusk sky: deep indigo up top, fading through violet into a
-      warm amber afterglow right at the horizon, where the village
-      silhouette sits. background-attachment keeps it pinned to the
-      viewport instead of scrolling with the page. Space and halloween keep
-      a solid color - their canvases already provide the depth. */
-   html.christmas body {
-      background: linear-gradient(to bottom, hsl(245, 55%, 12%) 0%, hsl(262, 45%, 20%) 55%, hsl(22, 65%, 32%) 100%);
-      background-attachment: fixed;
-   }
-
-   /* Patrias's sky: wine-black up top fading into a deep crimson afterglow
-      at the horizon, where the Andes silhouette (and its flag) sit. */
-   html.patrias body {
-      background: linear-gradient(to bottom, hsl(350, 45%, 6%) 0%, hsl(352, 50%, 13%) 55%, hsl(358, 68%, 24%) 100%);
-      background-attachment: fixed;
-   }
-
    html {
       @apply scroll-smooth;
    }
-
-   /* Every theme's canvas background sits directly behind all page
-      content; a stray bright star/bat/snowflake or a glow tint can land
-      right on top of a letter and blend in. A soft shadow keeps text
-      readable regardless of what's rendering behind it, without dimming
-      the effect itself. */
-   main {
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 1px 12px rgba(0, 0, 0, 0.35);
-   }
-
-   /* ...except on solid button surfaces (HeroUI primary/secondary): their
-      text sits on its own opaque background, not on the canvas, and dark
-      label text (halloween's orange, patrias's cream) with a dark shadow
-      just smudges. */
-   main .bg-primary,
-   main .bg-secondary {
-      text-shadow: none;
-   }
-}
-
-@keyframes christmas-twinkle {
-   0%, 100% { opacity: 1; }
-   50% { opacity: 0.4; }
-}
-
-/* Bunting pennants swaying on their wire, pivoting from the top corner. */
-@keyframes patrias-sway {
-   0%, 100% { transform: rotate(-5deg); }
-   50% { transform: rotate(5deg); }
-}
-
-.pennant {
-   transform-box: fill-box;
-   transform-origin: center top;
-   animation: patrias-sway 3.4s ease-in-out infinite;
-}
-
-/* Flag rippling on its pole: a small vertical skew plus a slight
-   horizontal squeeze, hinged at the pole side. */
-@keyframes flag-wave {
-   0%, 100% { transform: skewY(-4deg) scaleX(1); }
-   50% { transform: skewY(4deg) scaleX(0.94); }
 }

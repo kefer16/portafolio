@@ -11,91 +11,54 @@ import { motion, useReducedMotion } from "framer-motion";
 
 function Banner() {
    const { short_name, last_name, role, presentation, stack, email, src_image } = PresentationData;
-   const isChristmasSeason = new Date().getMonth() === 11;
    const reduceMotion = useReducedMotion();
 
    const reveal = (delay: number) => ({
-      initial: reduceMotion ? false : { opacity: 0, y: 20 },
+      initial: reduceMotion ? false : { opacity: 0, y: 16 },
       animate: { opacity: 1, y: 0 },
       transition: { duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : delay },
    } as const);
 
    return (
-      <div className="flex w-full justify-center px-5 sm:px-8">
-         <div className="grid w-full max-w-6xl items-center gap-10 py-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-            <motion.div
-               {...reveal(0.1)}
-               className="order-first mx-auto w-44 sm:w-56 lg:order-last lg:w-full lg:max-w-sm lg:justify-self-end"
-            >
-               <Image
-                  src={src_image}
-                  alt={`foto de ${last_name}`}
-                  radius="full"
-                  classNames={{
-                     wrapper: "!max-w-full w-full rounded-full shadow-[0_12px_40px_-8px] shadow-primary/60",
-                     img: "aspect-square w-full rounded-full object-cover",
-                  }}
-               />
-            </motion.div>
+      <div className="px-5 sm:px-8">
+         <div className="mx-auto grid w-full max-w-6xl items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
+            <div className="flex flex-col gap-7">
+               <motion.div {...reveal(0)}>
+                  <TypographyH1>
+                     <span className="font-medium text-muted-foreground">Hola, soy</span>{" "}
+                     {short_name},{" "}
+                     <span className="text-primary">{role.toLowerCase()}.</span>
+                  </TypographyH1>
+               </motion.div>
 
-            <div className="flex flex-col gap-6">
-               <div className="flex flex-col gap-2">
-                  <motion.div {...reveal(0)} className="flex items-end gap-3">
-                     <div className="[&_h1]:[text-shadow:0_2px_16px_rgba(0,0,0,0.4)]">
-                        <TypographyH1>{short_name}</TypographyH1>
-                     </div>
-                     {isChristmasSeason && (
-                        <Image
-                           isBlurred
-                           className="hidden christmas-theme:block h-[40px] md:h-[50px]"
-                           alt="chistmas tree icon"
-                           src="/svg/christmas-tree.svg"
-                           loading="lazy"
-                        />
-                     )}
-                  </motion.div>
-                  <motion.p {...reveal(0.1)} className="text-base text-muted-foreground">
-                     {role}
-                  </motion.p>
-               </div>
-
-               <motion.p {...reveal(0.2)} className="max-w-xl text-base leading-relaxed sm:text-lg">
+               <motion.p {...reveal(0.16)} className="max-w-xl text-lg leading-relaxed text-muted-foreground">
                   {presentation}
                </motion.p>
 
-               <motion.ul
-                  {...reveal(0.3)}
-                  aria-label="Stack principal"
-                  className="flex flex-wrap gap-2"
-               >
+               <motion.ul {...reveal(0.24)} aria-label="Stack principal" className="flex flex-wrap gap-2">
                   {stack.map((technology) => (
                      <li
                         key={technology}
-                        className="rounded-full border border-border bg-muted/40 px-3 py-1 text-sm font-medium"
+                        className="rounded-md border border-border px-2.5 py-1 font-mono text-[13px]"
                      >
                         {technology}
                      </li>
                   ))}
                </motion.ul>
 
-               <motion.div {...reveal(0.4)} className="flex flex-wrap items-center gap-3">
+               <motion.div {...reveal(0.32)} className="flex flex-wrap items-center gap-3 pt-1">
+                  <Button as={Link} href="/#projects" color="primary" size="lg">
+                     Ver proyectos
+                  </Button>
                   <Button
                      as={Link}
                      href="/cv/cv-2026-web.pdf"
                      target="_blank"
-                     color="primary"
-                     size="lg"
-                     endContent={<ArrowDownToLine size={18} color="#fff" />}
-                  >
-                     Descargar CV
-                  </Button>
-                  <Button
-                     as={Link}
-                     href="/#contact"
                      variant="bordered"
                      size="lg"
+                     endContent={<ArrowDownToLine size={18} />}
                   >
-                     Contacto
+                     Descargar CV
                   </Button>
                   <div className="flex items-center">
                      <Button
@@ -123,6 +86,18 @@ function Banner() {
                   </div>
                </motion.div>
             </div>
+
+            <motion.div {...reveal(0.2)} className="order-first mx-auto w-40 sm:w-52 lg:order-last lg:w-full">
+               <Image
+                  src={src_image}
+                  alt={`foto de ${last_name}`}
+                  radius="full"
+                  classNames={{
+                     wrapper: "!max-w-full w-full rounded-full shadow-[0_12px_40px_-8px] shadow-primary/50",
+                     img: "aspect-square w-full rounded-full object-cover",
+                  }}
+               />
+            </motion.div>
          </div>
       </div>
    );

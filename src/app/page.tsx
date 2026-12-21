@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import BackToTop from "@/components/back-to-top";
 import Header from "@/components/header";
+import About from "@/sections/about.section";
 import Contact from "@/sections/contact.section";
 import Experience from "@/sections/experience.section";
 import Presentation from "@/sections/presentation.section";
 import Project from "@/sections/projects.section";
-import Technologies from "@/sections/technologies.section";
 import { SITE_URL, buildPageMetadata } from "@/data/metadata.data";
 import { PresentationData } from "@/data/presentacion.data";
 
@@ -21,8 +22,14 @@ const personJsonLd = {
    jobTitle: PresentationData.role,
    url: SITE_URL,
    image: `${SITE_URL}${PresentationData.src_image}`,
-   sameAs: ["https://github.com/kefer16"],
+   sameAs: ["https://github.com/kefer16", PresentationData.frontend_mentor],
    knowsAbout: PresentationData.stack,
+   hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: PresentationData.certification.name,
+      url: PresentationData.certification.url,
+      recognizedBy: { "@type": "Organization", name: PresentationData.certification.issuer },
+   },
 };
 
 function Home() {
@@ -36,8 +43,9 @@ function Home() {
          <Presentation />
          <Project />
          <Experience />
-         <Technologies />
+         <About />
          <Contact />
+         <BackToTop />
       </>
    );
 }

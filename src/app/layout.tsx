@@ -1,43 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import ThemeCanvas from "@/components/theme-canvas";
 import { MetaData, ViewportData } from "@/data/metadata.data";
 import { ReactNode } from "react";
-// import { ThemeProvider } from "@/components/theme-provider";
 import HeroUIProviders from "@/provider/hero-ui.provider";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import Footer from "@/components/footer";
-import VillageSilhouette from "@/components/village-silhouette";
-import SpookySilhouette from "@/components/spooky-silhouette";
-import MoonscapeSilhouette from "@/components/moonscape-silhouette";
-import AndesSilhouette from "@/components/andes-silhouette";
+
+// Three faces, each with one job: Space Grotesk for headings (character),
+// Inter for running text (legibility), JetBrains Mono for technical details
+// like tags, dates and labels (a nod to the developer side).
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = MetaData;
 export const viewport: Viewport = ViewportData;
 
-// Picks the theme a first-time visitor sees before they ever touch the
-// dropdown - next-themes only falls back to this when there's no stored
-// choice yet, so returning to the site later still honors whatever theme
-// someone picked, regardless of the month.
-function getSeasonalTheme() {
-   const month = new Date().getMonth(); // 0 = enero ... 11 = diciembre
-   if (month === 6) return "patrias"; // julio (Fiestas Patrias, 28-29)
-   if (month === 9) return "halloween"; // octubre
-   if (month === 11) return "christmas"; // diciembre
-   return "space";
-}
-// import { Noto_Sans } from "next/font/google"
-
-// const open_sans = Noto_Sans({
-//    subsets: ["latin"],
-//    weight: ["100", "200", "300", "400", "500", "600", "700", "800"]
-// })
-
-
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
    return (
-      <html id="html-background" className="scroll-smooth dark" lang="es" suppressHydrationWarning>
-         <body>
+      <html id="html-background" className={`scroll-smooth ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} lang="es" suppressHydrationWarning>
+         <body className="font-sans antialiased">
             <a
                href="#main-content"
                className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
@@ -46,22 +29,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             </a>
             <HeroUIProviders>
                {/*
-                  All themes (space, christmas, halloween, patrias) are dark
-                  scenes, so "dark" is a permanent class above, outside
-                  next-themes' control - it manages "space"/"christmas"/
-                  "halloween"/"patrias" as a separate class, which is what
-                  the space-theme:/christmas-theme:/halloween:/patrias:
-                  variants key off.
-                  This keeps every HeroUI component (Chip, Card, Dropdown...)
-                  in its dark styling everywhere, instead of re-overriding
-                  each one by hand for three dark themes.
+                  Two modes, dark (the default) and light. next-themes puts the
+                  `dark` / `light` class on <html>, which is what Tailwind's
+                  dark: variant and HeroUI's own component styling both key
+                  off, so nothing else needs per-theme overrides.
                */}
-               <NextThemesProvider attribute="class" defaultTheme={getSeasonalTheme()} themes={["space", "christmas", "halloween", "patrias"]}>
-                  <ThemeCanvas />
-                  <MoonscapeSilhouette />
-                  <VillageSilhouette />
-                  <SpookySilhouette />
-                  <AndesSilhouette />
+               <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
                   <main id="main-content" className="relative z-20 min-h-screen flex flex-col">
                      {children}
                      <Footer />

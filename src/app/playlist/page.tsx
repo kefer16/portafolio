@@ -18,7 +18,7 @@ function LinksPage() {
          <link rel="preconnect" href="https://embed.music.apple.com" />
          <HeaderSimply />
          <div className="flex justify-center items-center min-h-[calc(100vh-65px)] px-1 py-4">
-            <Card shadow="sm" className="w-full md:w-[500px] bg-slate-50/10 py-8 px-4 flex flex-col gap-4">
+            <Card shadow="sm" className="w-full md:w-[500px] bg-card border border-border py-8 px-4 flex flex-col gap-4">
                <div className="flex flex-col items-center gap-2">
                   <div className="flex flex-col gap-2">
                      <Image

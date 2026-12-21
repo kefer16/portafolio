@@ -9,19 +9,18 @@ function Experience() {
     return (
         <Section
             id="experience"
-            eyebrow="Trayectoria"
-            title="Experiencia profesional"
-            description="Mi recorrido, del soporte técnico al desarrollo de software."
+            title="Experiencia"
+            description="Del soporte técnico al desarrollo de software."
         >
-            <ol className="relative ml-1.5 flex flex-col gap-6 border-l border-border pl-8 sm:pl-10">
-                {experiences.map((experience) => (
-                    <li key={experience.id}>
-                        <FadeIn direction="left">
+            <FadeIn>
+                <ol className="flex flex-col divide-y divide-border">
+                    {experiences.map((experience) => (
+                        <li key={experience.id} className="py-8 first:pt-0 last:pb-0">
                             <ExperienceCard experience={experience} />
-                        </FadeIn>
-                    </li>
-                ))}
-            </ol>
+                        </li>
+                    ))}
+                </ol>
+            </FadeIn>
         </Section>
     );
 }

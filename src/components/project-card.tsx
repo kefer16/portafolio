@@ -3,18 +3,21 @@ import GithubIcon from "@/components/icons/github-icon";
 import LinkButton from "@/components/link-button";
 import { IProject } from "@/types/project.interface";
 
-// Card anatomy, top to bottom: preview, title, one-line summary, stack
-// tags, actions. A project with no public demo shows a plain note instead
-// of a disabled button (a dead control reads as broken, not as "n/a"), and
-// a missing repo link is simply left out.
-function ProjectCard({ project }: IProjectCard) {
-   const { title, alt, src, description, technologies, url } = project;
+// One featured project as a row: preview next to the category, title, what
+// it does, stack and actions. No card chrome - just a bordered image, so the
+// list reads as a clean sequence; `reverse` flips the sides on alternate
+// rows for rhythm. Missing demo / repo links are simply left out (the
+// section says once that some projects have no public demo).
+function ProjectCard({ project, reverse }: IProjectCard) {
+   const { title, category, alt, src, highlights, technologies, url } = project;
    const hasDemo = Boolean(url.live_demo);
    const hasRepo = Boolean(url.github);
 
    return (
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl">
-         <div className="overflow-hidden border-b border-border">
+      <article
+         className={`group grid gap-6 md:items-center md:gap-10 ${reverse ? "md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]" : "md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"}`}
+      >
+         <div className={`overflow-hidden rounded-xl border border-border bg-muted/30 ${reverse ? "md:order-2" : ""}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                src={src}
@@ -23,24 +26,32 @@ function ProjectCard({ project }: IProjectCard) {
                height={720}
                loading="lazy"
                decoding="async"
-               className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+               className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
          </div>
-         <div className="flex flex-1 flex-col gap-4 p-6">
-            <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">{description}</p>
+         <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+               <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{category}</p>
+               <h3 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
+            </div>
+            <ul className="flex list-disc flex-col gap-1.5 pl-5 leading-relaxed text-muted-foreground marker:text-muted-foreground/60">
+               {highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+               ))}
+            </ul>
             <ul aria-label={`Tecnologías de ${title}`} className="flex flex-wrap gap-2">
                {technologies.map((technology) => (
                   <li
                      key={technology}
-                     className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                     className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-muted-foreground"
                   >
                      {technology}
                   </li>
                ))}
             </ul>
-            <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-               {hasDemo ? (
+            {(hasDemo || hasRepo) && (
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+               {hasDemo && (
                   <LinkButton
                      href={url.live_demo}
                      external
@@ -51,8 +62,6 @@ function ProjectCard({ project }: IProjectCard) {
                   >
                      Ver demo
                   </LinkButton>
-               ) : (
-                  <span className="text-sm text-muted-foreground">Demo no disponible</span>
                )}
                {hasRepo && (
                   <LinkButton
@@ -67,6 +76,7 @@ function ProjectCard({ project }: IProjectCard) {
                   </LinkButton>
                )}
             </div>
+            )}
          </div>
       </article>
    );
@@ -74,6 +84,7 @@ function ProjectCard({ project }: IProjectCard) {
 
 interface IProjectCard {
    project: IProject
+   reverse?: boolean
 }
 
 export default ProjectCard

@@ -7,7 +7,7 @@ interface TypographyH2Props {
 
 function TypographyH2({ id, children }: Readonly<TypographyH2Props>) {
    return (
-      <h2 id={id} className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <h2 id={id} className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
          {children}
       </h2>
    );
